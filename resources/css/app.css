@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('/fonts/InstrumentSans-Variable.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Page enter animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.page-enter {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Card hover lift effect */
+.card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+}
+.dark .card-hover:hover {
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4);
+}
+
+/* Stat card icon pulse */
+@keyframes pulse-subtle {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.stat-icon {
+    transition: all 0.3s ease;
+}
+.stat-card:hover .stat-icon {
+    animation: pulse-subtle 0.6s ease-in-out;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+}
+.bg-gradient-success {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+}
+.bg-gradient-danger {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+}
+.bg-gradient-info {
+    background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+}
+
+/* Sidebar gradient */
+.sidebar-gradient {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+}
+.dark .sidebar-gradient {
+    background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+}
+
+/* Nav link active glow */
+.nav-link-active {
+    position: relative;
+}
+.nav-link-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 24px;
+    border-radius: 0 4px 4px 0;
+    background: #3b82f6;
+}
+
+/* Button hover shine effect */
+.btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+.btn-shine::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: rotate(25deg);
+    transition: left 0.5s ease;
+}
+.btn-shine:hover::after {
+    left: 120%;
+}
+
+/* Input focus glow */
+.input-glow:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.dark .input-glow:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Table row slide in */
+@keyframes slideInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.table-row-enter {
+    animation: slideInRow 0.3s ease-out;
+}
+.table-row-enter:nth-child(1) { animation-delay: 0.02s; }
+.table-row-enter:nth-child(2) { animation-delay: 0.04s; }
+.table-row-enter:nth-child(3) { animation-delay: 0.06s; }
+.table-row-enter:nth-child(4) { animation-delay: 0.08s; }
+.table-row-enter:nth-child(5) { animation-delay: 0.10s; }
+
+/* Status badge enhancements */
+.status-badge {
+    position: relative;
+    padding-left: 1.25rem;
+}
+.status-badge::before {
+    content: '';
+    position: absolute;
+    left: 0.375rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+}
+
+/* Progress bar animation */
+@keyframes progressFill {
+    from { width: 0; }
+}
+.progress-bar {
+    animation: progressFill 1s ease-out;
+}
+
+/* Card content spacing improvements */
+.card-content {
+    line-height: 1.6;
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+    transition: transform 0.3s ease;
+}
+.sidebar-toggle.open {
+    transform: rotate(90deg);
+}
+
+/* Mobile nav overlay */
+.nav-overlay {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Empty state illustration animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.empty-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Loading skeleton animation */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.skeleton {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+.dark .skeleton {
+    background: linear-gradient(90deg, #334155 25%, #475569 50%, #334155 75%);
+    background-size: 200% 100%;
+}
